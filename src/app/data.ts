@@ -183,17 +183,31 @@ export const schoolProjects: Project[] = [
   },
 ];
 
-export const experience = {
-  role: "Software Developer Intern",
-  company: "zaneCoder LLC",
-  period: "January 2026 to present · Remote",
-  points: [
-    "900 hours of on-the-job training on production client systems",
-    "Built features for a multi-tenant SaaS platform while keeping each tenant's data isolated",
-    "Built client-management features for a mortgage broker CRM",
-    "Debugged and maintained a web-based e-signing application with senior developers",
-  ],
-};
+export type Job = { role: string; company: string; companyNote?: string; period: string; points: string[] };
+
+export const experience: Job[] = [
+  {
+    role: "SEO Developer",
+    company: "Proweaver",
+    companyNote: "Digital marketing agency",
+    period: "Current",
+    points: [
+      "Implement on-page SEO on client websites: title tags, meta descriptions, headings and keyword-ready content",
+      "Add structured data such as FAQ schema, and check robots.txt, sitemaps and llms.txt for search and AI crawlers",
+      "QA every change against the client's brief before it goes live",
+    ],
+  },
+  {
+    role: "Software Developer Intern",
+    company: "zaneCoder LLC",
+    period: "2026 · 900-hour internship · Remote",
+    points: [
+      "Built features for a multi-tenant SaaS platform while keeping each tenant's data isolated",
+      "Built client-management features for a mortgage broker CRM",
+      "Debugged and maintained a web-based e-signing application with senior developers",
+    ],
+  },
+];
 
 export const education = [
   {
@@ -215,5 +229,6 @@ export const skills: { group: string; items: string[] }[] = [
   { group: "Back end", items: ["Node.js", "Express", "REST APIs", "Auth and roles"] },
   { group: "Data", items: ["MongoDB", "MySQL", "Prisma", "Supabase", "Firebase"] },
   { group: "AI", items: ["Groq", "Claude", "Tool calling", "Voice (speech to text, text to speech)"] },
+  { group: "SEO", items: ["On-page SEO", "Schema markup", "robots.txt and sitemaps", "llms.txt"] },
   { group: "Shipping", items: ["Git", "GitHub Actions", "Docker", "Vercel", "Render", "Google Cloud Run"] },
 ];

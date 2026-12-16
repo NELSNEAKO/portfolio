@@ -14,7 +14,7 @@ export default function Hero() {
           I build web apps that <span className="marked">people actually use</span>.
         </h1>
         <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-soft">
-          I&apos;m Neil, a full-stack developer from Cebu. I make mobile-first web apps, admin dashboards and AI
+          I&apos;m Neil, a full-stack and SEO developer from Cebu. I make mobile-first web apps, admin dashboards and AI
           receptionists for small businesses and schools, from the first sketch to a live link.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">

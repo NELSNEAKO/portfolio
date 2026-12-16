@@ -12,19 +12,28 @@ export default function Experience() {
 
         <div className="mt-12 grid gap-12 md:grid-cols-[1.3fr_1fr]">
           <div>
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-              <h3 className="font-display text-2xl font-bold">{experience.role}</h3>
-              <p className="font-mono text-sm text-ink-muted">{experience.period}</p>
-            </div>
-            <p className="mt-1 font-semibold text-brand">{experience.company}</p>
-            <ul className="mt-5 space-y-3">
-              {experience.points.map((p) => (
-                <li key={p} className="flex gap-3 text-ink-soft">
-                  <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true" />
-                  {p}
+            <ol className="space-y-10">
+              {experience.map((job) => (
+                <li key={job.company}>
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <h3 className="font-display text-2xl font-bold">{job.role}</h3>
+                    <p className="font-mono text-sm text-ink-muted">{job.period}</p>
+                  </div>
+                  <p className="mt-1">
+                    <span className="font-semibold text-brand">{job.company}</span>
+                    {job.companyNote && <span className="text-ink-muted"> · {job.companyNote}</span>}
+                  </p>
+                  <ul className="mt-4 space-y-3">
+                    {job.points.map((p) => (
+                      <li key={p} className="flex gap-3 text-ink-soft">
+                        <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" aria-hidden="true" />
+                        {p}
+                      </li>
+                    ))}
+                  </ul>
                 </li>
               ))}
-            </ul>
+            </ol>
 
             <h3 className="mt-12 font-display text-xl font-bold">Education</h3>
             <ul className="mt-4 space-y-5">
