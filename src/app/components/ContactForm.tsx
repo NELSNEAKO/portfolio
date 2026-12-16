@@ -1,99 +1,80 @@
 "use client";
 
-import React, { useState } from "react";
-import { FaPaperPlane, FaCheck, FaExclamationTriangle } from "react-icons/fa";
+import { useEffect, useState } from "react";
+import { FiAlertTriangle, FiCheckCircle, FiSend } from "react-icons/fi";
+import { profile, services } from "../data";
+import { PREFILL_EVENT } from "./AskAboutButton";
 
-interface FormData {
-  name: string;
-  email: string;
-  subject: string;
-  message: string;
-}
+type FormData = { name: string; email: string; need: string; message: string };
+const empty: FormData = { name: "", email: "", need: "", message: "" };
 
-const initialFormData: FormData = {
-  name: "",
-  email: "",
-  subject: "",
-  message: "",
-};
+const OTHER = "Something else";
+
+const inputClass =
+  "w-full rounded-md border border-line bg-surface px-3 py-2.5 text-ink placeholder:text-ink-muted/70 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25";
+const labelClass = "mb-1.5 block text-sm font-medium text-ink";
 
 export default function ContactForm() {
-  const [formData, setFormData] = useState<FormData>(initialFormData);
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
-  const [errorMessage, setErrorMessage] = useState("");
+  const [form, setForm] = useState<FormData>(empty);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [error, setError] = useState("");
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-    if (status === "error") {
-      setStatus("idle");
-      setErrorMessage("");
-    }
+  // "Ask about this" on a service picks it here.
+  useEffect(() => {
+    const onPrefill = (e: Event) => {
+      const service = services.find((s) => s.id === (e as CustomEvent<string>).detail);
+      if (service) {
+        setForm((f) => ({ ...f, need: service.title }));
+        setStatus("idle");
+      }
+    };
+    window.addEventListener(PREFILL_EVENT, onPrefill);
+    return () => window.removeEventListener(PREFILL_EVENT, onPrefill);
+  }, []);
+
+  const update = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
+    if (status === "error") setStatus("idle");
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setStatus("submitting");
-    setErrorMessage("");
-
     const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
-
     if (!accessKey) {
       setStatus("error");
-      setErrorMessage(
-        "Contact form is not configured yet. Please email Neil.traya78@gmail.com directly."
-      );
+      setError(`The form isn't connected yet. Please email me at ${profile.email}.`);
       return;
     }
-
+    setStatus("sending");
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           access_key: accessKey,
-          name: formData.name.trim(),
-          email: formData.email.trim(),
-          subject: formData.subject.trim(),
-          message: formData.message.trim(),
+          name: form.name.trim(),
+          email: form.email.trim(),
+          subject: `Portfolio: ${form.need || "New message"}`,
+          message: form.message.trim(),
         }),
       });
-
-      const data = await response.json();
-
-      if (!data.success) {
-        throw new Error(data.message || "Failed to send message");
-      }
-
-      setStatus("success");
-      setFormData(initialFormData);
-    } catch (err) {
+      const data = await res.json();
+      if (!data.success) throw new Error(data.message);
+      setStatus("sent");
+      setForm(empty);
+    } catch {
       setStatus("error");
-      setErrorMessage(
-        err instanceof Error ? err.message : "Something went wrong. Please try again."
-      );
+      setError(`Your message didn't send. Check your connection and try again, or email me at ${profile.email}.`);
     }
   };
 
-  if (status === "success") {
+  if (status === "sent") {
     return (
-      <div className="bg-gradient-to-br from-purple-500/5 to-purple-600/5 p-6 rounded-xl border border-purple-500/20 flex flex-col items-center justify-center text-center min-h-[320px]">
-        <div className="p-3 bg-green-500/20 rounded-full mb-4">
-          <FaCheck className="w-8 h-8 text-green-400" />
-        </div>
-        <h3 className="text-xl font-medium text-green-400 mb-2">Message Sent!</h3>
-        <p className="text-gray-400 mb-4">
-          Thanks for reaching out. I&apos;ll get back to you as soon as possible.
-        </p>
-        <button
-          onClick={() => setStatus("idle")}
-          className="bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 py-2 px-6 rounded-lg transition-colors"
-        >
+      <div role="status" className="flex flex-col items-start justify-center rounded-lg bg-surface p-8 text-ink">
+        <FiCheckCircle className="text-success" size={32} aria-hidden="true" />
+        <h3 className="mt-4 font-display text-2xl font-bold">Message sent</h3>
+        <p className="mt-2 text-ink-soft">Thanks! I&apos;ll reply to your email within a day.</p>
+        <button type="button" onClick={() => setStatus("idle")} className="mt-6 font-semibold text-brand hover:text-brand-hover">
           Send another message
         </button>
       </div>
@@ -101,103 +82,64 @@ export default function ContactForm() {
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="bg-gradient-to-br from-purple-500/5 to-purple-600/5 p-6 rounded-xl border border-purple-500/20 space-y-4"
-    >
-      <div className="flex items-center gap-2 mb-2">
-        <div className="p-2 bg-purple-500/20 rounded-lg">
-          <FaPaperPlane className="text-purple-400 w-4 h-4" />
-        </div>
-        <h3 className="text-lg font-medium text-purple-400">Send a Message</h3>
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <form onSubmit={submit} className="space-y-5 rounded-lg bg-surface p-6 text-ink sm:p-8">
+      <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="name" className="block text-sm text-gray-400 mb-1.5">
-            Name
-          </label>
-          <input
-            type="text"
-            id="name"
-            name="name"
-            value={formData.name}
-            onChange={handleChange}
-            required
-            placeholder="Your name"
-            className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-sm text-gray-200 placeholder:text-gray-500 focus:outline-none focus:border-purple-500/50 focus:ring-1 focus:ring-purple-500/30 transition-colors select-text"
-          />
+          <label htmlFor="name" className={labelClass}>Your name</label>
+          <input id="name" name="name" autoComplete="name" required value={form.name} onChange={update} className={inputClass} />
         </div>
         <div>
-          <label htmlFor="email" className="block text-sm text-gray-400 mb-1.5">
-            Email
-          </label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            value={formData.email}
-            onChange={handleChange}
-            required
-            placeholder="you@example.com"
-            className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-sm text-gray-200 placeholder:text-gray-500 focus:outline-none focus:border-purple-500/50 focus:ring-1 focus:ring-purple-500/30 transition-colors select-text"
-          />
+          <label htmlFor="email" className={labelClass}>Email</label>
+          <input id="email" name="email" type="email" autoComplete="email" required value={form.email} onChange={update} className={inputClass} />
         </div>
       </div>
 
       <div>
-        <label htmlFor="subject" className="block text-sm text-gray-400 mb-1.5">
-          Subject
-        </label>
-        <input
-          type="text"
-          id="subject"
-          name="subject"
-          value={formData.subject}
-          onChange={handleChange}
-          required
-          placeholder="What's this about?"
-          className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-sm text-gray-200 placeholder:text-gray-500 focus:outline-none focus:border-purple-500/50 focus:ring-1 focus:ring-purple-500/30 transition-colors select-text"
-        />
+        <label htmlFor="need" className={labelClass}>What do you need?</label>
+        <select id="need" name="need" required value={form.need} onChange={update} className={inputClass}>
+          <option value="" disabled>Pick one</option>
+          {services.map((s) => (
+            <option key={s.id} value={s.title}>{s.title}</option>
+          ))}
+          <option value={OTHER}>{OTHER}</option>
+        </select>
       </div>
 
       <div>
-        <label htmlFor="message" className="block text-sm text-gray-400 mb-1.5">
-          Message
-        </label>
+        <label htmlFor="message" className={labelClass}>Tell me about it</label>
         <textarea
           id="message"
           name="message"
-          value={formData.message}
-          onChange={handleChange}
           required
-          rows={4}
-          placeholder="Tell me about your project or inquiry..."
-          className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2.5 text-sm text-gray-200 placeholder:text-gray-500 focus:outline-none focus:border-purple-500/50 focus:ring-1 focus:ring-purple-500/30 transition-colors resize-none select-text"
+          rows={5}
+          value={form.message}
+          onChange={update}
+          placeholder="What should it do, who will use it, and when do you need it?"
+          className={`${inputClass} resize-y`}
         />
       </div>
 
-      {status === "error" && (
-        <div className="flex items-start gap-2 p-3 bg-red-500/10 border border-red-500/20 rounded-lg">
-          <FaExclamationTriangle className="text-red-400 w-4 h-4 mt-0.5 shrink-0" />
-          <p className="text-sm text-red-300">{errorMessage}</p>
-        </div>
-      )}
+      <div aria-live="polite">
+        {status === "error" && (
+          <p className="flex gap-2 rounded-md bg-danger/10 p-3 text-sm text-danger">
+            <FiAlertTriangle className="mt-0.5 shrink-0" aria-hidden="true" /> {error}
+          </p>
+        )}
+      </div>
 
       <button
         type="submit"
-        disabled={status === "submitting"}
-        className="w-full bg-purple-500/20 hover:bg-purple-500/30 disabled:opacity-50 disabled:cursor-not-allowed text-purple-300 py-2.5 px-6 rounded-lg transition-colors inline-flex items-center justify-center gap-2 font-medium"
+        disabled={status === "sending"}
+        className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-brand px-5 py-3 font-semibold text-surface transition-colors hover:bg-brand-hover disabled:cursor-wait disabled:opacity-70"
       >
-        {status === "submitting" ? (
+        {status === "sending" ? (
           <>
-            <span className="w-4 h-4 border-2 border-purple-300/30 border-t-purple-300 rounded-full animate-spin" />
-            Sending...
+            <span className="h-4 w-4 animate-spin rounded-full border-2 border-surface/40 border-t-surface" aria-hidden="true" />
+            Sending…
           </>
         ) : (
           <>
-            <FaPaperPlane className="w-4 h-4" />
-            Send Message
+            <FiSend aria-hidden="true" /> Send message
           </>
         )}
       </button>
