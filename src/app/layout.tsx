@@ -10,6 +10,8 @@ const description =
   "Neil Gualiza builds web apps, admin dashboards and AI receptionists for small businesses and schools in Cebu and beyond.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://neil-gualiza.vercel.app"),
+  alternates: { canonical: "/" },
   title: "Neil Gualiza · Full-stack web developer",
   description,
   openGraph: {

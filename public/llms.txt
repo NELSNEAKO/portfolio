@@ -1,0 +1,18 @@
+# Neil Gualiza
+
+> Full-stack and SEO developer from Talisay City, Cebu, Philippines. Builds mobile-first web apps, admin dashboards and AI receptionists for small businesses and schools. Currently SEO Developer at Proweaver; previously Software Developer Intern at zaneCoder LLC.
+
+## Services
+- Web apps and admin dashboards (Vue, React, Next.js, Node.js, Express, MongoDB)
+- AI receptionists and assistants (voice or chat, call logs, email summaries, calendar booking)
+- Capstone and school systems for students
+- Fixing and improving websites, including on-page SEO, schema markup, robots.txt and llms.txt
+
+## Live projects
+- [TCC Campus Navigator](https://smart-navigation-fe-tau.vercel.app): turn-by-turn walking directions inside Talisay City College (Vue 3, Leaflet, MapLibre, Express, Prisma, MongoDB, AI campus guide)
+- [AI Receptionist for auto shops](https://auto-shop-receptionist.onrender.com): "Diana" answers calls by voice, saves call logs and emails the owner (Vue 3, Express, Groq, Orpheus voice)
+- [Pickleball court booking](https://pickle-booknow.vercel.app): book courts by the hour, pay by GCash/Maya QR, owner approval panel (Vue 3, Express, Prisma, MongoDB)
+
+## Contact
+- [Portfolio and contact form](https://neil-gualiza.vercel.app/#contact)
+- [GitHub](https://github.com/NELSNEAKO)
