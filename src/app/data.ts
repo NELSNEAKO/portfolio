@@ -8,7 +8,7 @@ export const profile = {
   phone: "+63 945 391 8053",
   github: "https://github.com/NELSNEAKO",
   facebook: "https://www.facebook.com/neil.traya.1",
-  resume: "/neil-gualiza-resume.docx",
+  resume: "/neil-gualiza-resume.pdf",
 };
 
 export type Service = {

@@ -45,7 +45,7 @@ export default function Contact() {
 
           <a
             href={profile.resume}
-            download="Neil Gualiza - Resume.docx"
+            download="Neil Gualiza - Resume.pdf"
             className="mt-8 inline-flex items-center gap-2 rounded-md border border-paper/40 px-5 py-3 font-semibold hover:bg-paper hover:text-night"
           >
             <FiDownload aria-hidden="true" /> Download my resume
