@@ -37,7 +37,7 @@ export default function Hero() {
 
       <figure className="relative mx-auto w-56 sm:w-72 md:w-full md:max-w-sm">
         <div className="overflow-hidden rounded-lg border border-line bg-surface p-2 shadow-overlay">
-          <Image src="/neil-gualiza.jpg" alt="Neil Gualiza, full-stack and SEO developer from Cebu" width={640} height={640} priority className="aspect-square w-full rounded-md object-cover" />
+          <Image src="/neil-gualiza.jpg" alt="Neil Gualiza, full-stack and SEO developer from Cebu" width={900} height={900} priority className="aspect-square w-full rounded-md object-cover" />
         </div>
         <figcaption className="absolute -bottom-4 left-4 rounded-md border border-line bg-surface px-3 py-2 text-sm shadow-overlay">
           <span className="block font-semibold">3 live apps</span>
