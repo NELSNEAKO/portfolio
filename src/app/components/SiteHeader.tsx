@@ -51,7 +51,9 @@ export default function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-line/70 bg-paper/95 backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-page items-center justify-between px-5 sm:px-8">
-        <a href="#top" className="font-display text-lg font-bold tracking-tight">
+        <a href="#top" className="flex items-center gap-2.5 font-display text-lg font-bold tracking-tight">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo.svg" alt="" width={32} height={32} className="h-8 w-8" />
           Neil Gualiza
         </a>
 

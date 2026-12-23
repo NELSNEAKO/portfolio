@@ -35,10 +35,8 @@ export const metadata: Metadata = {
     locale: "en_PH",
     title,
     description,
-    images: [{ url: "/neil-gualiza.jpg", width: 640, height: 640, alt: "Neil Gualiza" }],
   },
-  twitter: { card: "summary", title, description, images: ["/neil-gualiza.jpg"] },
-  icons: { icon: "/favicon.ico" },
+  twitter: { card: "summary_large_image", title, description },
   formatDetection: { telephone: false },
 };
 
