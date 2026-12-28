@@ -79,6 +79,26 @@ function CaseStudyBlock({ study, index, flip }: { study: CaseStudy; index: numbe
           </div>
         </div>
       )}
+
+      {study.video && (
+        <div className="min-w-0 md:order-3 md:col-span-full">
+          <h4 className="font-display text-xl font-bold tracking-tight">
+            {study.video.title} <span className="font-sans text-sm font-normal tracking-normal text-ink-muted">({study.video.length})</span>
+          </h4>
+          {/* preload="none": the video only downloads when someone presses play */}
+          <video
+            controls
+            playsInline
+            preload="none"
+            poster={study.video.poster}
+            aria-label={study.video.title}
+            className="mt-4 aspect-video w-full rounded-[14px] border border-line bg-ink shadow-overlay"
+          >
+            <source src={study.video.src} type="video/mp4" />
+            <track kind="captions" src={study.video.captions} srcLang="en" label="English" />
+          </video>
+        </div>
+      )}
     </article>
   );
 }

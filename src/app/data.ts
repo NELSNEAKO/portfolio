@@ -75,6 +75,7 @@ export type CaseStudy = {
   live?: string;
   code?: string;
   image?: { src: string; alt: string; width: number; height: number; phone?: boolean };
+  video?: { src: string; captions: string; poster: string; title: string; length: string };
   note?: string;
 };
 
@@ -105,10 +106,10 @@ export const caseStudies: CaseStudy[] = [
       "Customers call from the shop's website and talk to Diana, an AI receptionist with a natural voice",
       "Diana knows the shop's services and hours and takes the customer's name, car and problem",
       "Every call is saved as a call log and the owner gets an email summary",
-      "Appointment booking into the shop's Google Calendar",
+      "Diana checks the shop's calendar and books the visit during the call",
       "An owner page to read every call",
     ],
-    stack: ["Vue 3", "Express", "Groq AI", "Orpheus voice", "Google Calendar", "Mailtrap", "Render"],
+    stack: ["Vue 3", "Express", "Groq AI", "Orpheus voice", "Cal.com", "Mailtrap", "Render"],
     live: "https://auto-shop-receptionist.onrender.com",
     image: {
       src: "/work/receptionist-phone.jpg",
@@ -116,6 +117,13 @@ export const caseStudies: CaseStudy[] = [
       width: 780,
       height: 1688,
       phone: true,
+    },
+    video: {
+      src: "/work/receptionist-demo.mp4",
+      captions: "/work/receptionist-demo.vtt",
+      poster: "/work/receptionist-demo.jpg",
+      title: "See how Diana takes a call",
+      length: "1:23, with sound",
     },
     note: "The demo runs on a free server, so the first visit can take up to a minute to wake up.",
   },
