@@ -81,22 +81,6 @@ export type CaseStudy = {
 
 export const caseStudies: CaseStudy[] = [
   {
-    id: "tcc-navigator",
-    name: "TCC Campus Navigator",
-    tagline: "Turn-by-turn walking directions inside Talisay City College",
-    problem:
-      "New students and visitors get lost between the campus buildings, and there was no free map that shows the buildings, floors and rooms. The budget was zero.",
-    built: [
-      "Visitors scan a QR code, see where they are and search any building or room",
-      "Shortest walking route, then live turn-by-turn navigation with an optional voice",
-      "A drawn campus map and an admin editor for buildings, walkways, photos and events",
-      "An optional AI campus guide that answers \"where is…\" questions and starts the route",
-      "Works offline once opened, as an installable web app",
-    ],
-    stack: ["Vue 3", "Tailwind", "Leaflet", "MapLibre", "Express", "Prisma", "MongoDB", "Groq AI"],
-    live: "https://smart-navigation-fe-tau.vercel.app",
-  },
-  {
     id: "ai-receptionist",
     name: "AI Receptionist for auto shops",
     tagline: "Diana answers the phone so the mechanics can keep working",
@@ -126,6 +110,22 @@ export const caseStudies: CaseStudy[] = [
       length: "1:23, with sound",
     },
     note: "The demo runs on a free server, so the first visit can take up to a minute to wake up.",
+  },
+  {
+    id: "tcc-navigator",
+    name: "TCC Campus Navigator",
+    tagline: "Turn-by-turn walking directions inside Talisay City College",
+    problem:
+      "New students and visitors get lost between the campus buildings, and there was no free map that shows the buildings, floors and rooms. The budget was zero.",
+    built: [
+      "Visitors scan a QR code, see where they are and search any building or room",
+      "Shortest walking route, then live turn-by-turn navigation with an optional voice",
+      "A drawn campus map and an admin editor for buildings, walkways, photos and events",
+      "An optional AI campus guide that answers \"where is…\" questions and starts the route",
+      "Works offline once opened, as an installable web app",
+    ],
+    stack: ["Vue 3", "Tailwind", "Leaflet", "MapLibre", "Express", "Prisma", "MongoDB", "Groq AI"],
+    live: "https://smart-navigation-fe-tau.vercel.app",
   },
   {
     id: "pickleball-booking",
